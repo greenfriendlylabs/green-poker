@@ -1,3 +1,5 @@
+![GreenPoker: the players shuffle, nobody else holds the deck](images/banner.png)
+
 # GreenPoker
 
 No-Limit Texas Hold'em for two to six players on Terra Classic (LUNC).
@@ -10,6 +12,8 @@ No-Limit Texas Hold'em for two to six players on Terra Classic (LUNC).
 
 This repository holds information about GreenPoker. The source code is not published.
 
+![A hand at the table, at showdown](images/showdown.png)
+
 ## Getting started
 
 1. **Try it first.** Open **Practice**: play money, no wallet.
@@ -21,6 +25,8 @@ This repository holds information about GreenPoker. The source code is not publi
 
 ## Play to Earn
 
+![The home page with the Play to Earn table](images/home.png)
+
 One table, you against three bots, with play chips. Play 10 hands and claim a reward once a day, as long
 as the reward pot is filled: 30 LUNC on the first day of your access pass, 1 LUNC less with each day after.
 A new pass starts at 30 again. You pay the transaction fee of the claim.
@@ -29,6 +35,8 @@ At this table the game server deals, so it can see the cards. It is not the trus
 stake rooms.
 
 ## Stake rooms
+
+![The six stake rooms](images/rooms.png)
 
 | Room | Blinds (LUNC) | Buy-in (LUNC) | Refundable bond (LUNC) |
 |---|---|---|---|
@@ -40,6 +48,8 @@ stake rooms.
 | Whale | 5,000,000 / 10,000,000 | 200,000,000 to 2,000,000,000 | 200,000,000 |
 
 ## Practice
+
+![The practice table](images/table.png)
 
 A free table with play money against three bots. No wallet needed.
 
