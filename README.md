@@ -1,154 +1,119 @@
+![GreenPoker: the players shuffle, nobody else holds the deck](images/banner.png)
+
 # GreenPoker
 
-A fully decentralized **No-Limit Texas Hold'em** poker platform built on the **Terra Classic (LUNC)** blockchain. GreenPoker runs all game logic inside a CosmWasm smart contract - cards are dealt with provably fair cryptography, bets are settled on-chain, and your chips are always in your custody.
+No-Limit Texas Hold'em for two to six players on Terra Classic (LUNC).
+**The players shuffle. Nobody else holds the deck.**
 
----
+**Play:** https://poker.greenfriendlylabs.com/
 
-## Features at a Glance
+> **21+ only. Play responsibly.** GreenPoker is not available to residents of the United States, the United
+> Kingdom, Germany, France, Australia, Singapore or any other place where it is restricted.
 
-- **6 Stake Rooms** - Mini to Whale, with escalating blinds and buy-ins to suit every player
-- **9-Player Tables** - Up to nine seats per table with dynamic buy-in and cash-out
-- **Provably Fair Dealing** - Hole cards encrypted per-player with P-256 ECDH + AES-GCM; deck shuffled from a dealer-revealed SHA-256 seed
-- **Session Keys** - One-time Keplr authorization unlocks silent signing for in-hand actions
-- **Fully On-Chain State** - Every hand stage, pot, and balance lives in the CosmWasm contract
-- **Leaderboard** - Track hands played, hands won, and total winnings across all players
-- **Profile** - View your personal stats and chip stacks per room
-- **Keplr Integration** - One-click wallet connect with auto chain suggestion for Columbus-5
+This repository holds information about GreenPoker. The source code is not published.
 
----
+![A hand at the table, at showdown](images/showdown.png)
 
-## Pages
+## Getting started
 
-### Lobby
-Browse all six stake rooms. Each room card shows the blinds, minimum buy-in, seat fee, and rake. Click a room to see its active tables.
+1. **Try it first.** Open **Practice**: play money, no wallet.
+2. **Install [Keplr](https://www.keplr.app/)** and have some LUNC in your wallet.
+3. Click **Connect Keplr**. Terra Classic is added to Keplr for you.
+4. Choose **Play to Earn** or a stake room. Looking is free.
+5. **Sit down.** The first time, you accept the terms and pay the access fee.
+6. In a stake room you can switch on **one-click play**, so that moves no longer need a wallet popup.
 
-### Room
-List of open tables in a room. Shows seats taken, pot size, and hand stage. Join an existing table or open a new one.
+## Play to Earn
 
-### Table
-The live game interface:
-- Community cards (flop, turn, river) and each player's seat with chip counts
-- Hole cards (visible only to you, decrypted in-browser)
-- Action panel - Fold, Check, Call, Raise, All-In
-- Turn timer with timeout enforcement
-- Real-time polling of contract state every 3 seconds
+![The home page with the Play to Earn table](images/home.png)
 
-### Leaderboard
-Global ranked table sorted by total winnings, with columns for hands played and hands won.
+One table, you against three bots, with play chips. Play 10 hands and claim a reward once a day, as long
+as the reward pot is filled: 30 LUNC on the first day of your access pass, 1 LUNC less with each day after.
+A new pass starts at 30 again. You pay the transaction fee of the claim.
 
-### Profile
-Your personal stats: rooms you've sat in, current chip stacks, and historical performance.
+At this table the game server deals, so it can see the cards. It is not the trustless dealing of the
+stake rooms.
 
----
+## Stake rooms
 
-## Game Flow
+![The six stake rooms](images/rooms.png)
 
-1. **Connect** - Click "Connect Wallet" and approve the Keplr prompt
-2. **Browse** - Pick a stake room in the lobby
-3. **Buy In** - Select an open table or open a new one; pay the seat fee + chip amount in LUNC
-4. **Authorize Session** - Sign once to enable gasless in-hand actions
-5. **Submit Key** - Your browser generates an ephemeral P-256 keypair; the public key is sent to the contract
-6. **Dealer Deals** - The dealer encrypts your hole cards to your key and posts them on-chain
-7. **Play** - Act on each street (pre-flop → flop → turn → river); the contract enforces betting rules
-8. **Showdown** - The dealer reveals the RNG seed; the contract verifies and awards the pot
-9. **Cash Out** - Redeem your chips for LUNC at any time you are not in a hand
+| Room | Blinds (LUNC) | Buy-in (LUNC) | Refundable bond (LUNC) |
+|---|---|---|---|
+| Mini | 100 / 250 | 5,000 to 50,000 | 5,000 |
+| Micro | 1,000 / 2,000 | 40,000 to 400,000 | 40,000 |
+| Low | 10,000 / 20,000 | 400,000 to 4,000,000 | 400,000 |
+| Medium | 100,000 / 200,000 | 4,000,000 to 40,000,000 | 4,000,000 |
+| High | 1,000,000 / 2,000,000 | 40,000,000 to 400,000,000 | 40,000,000 |
+| Whale | 5,000,000 / 10,000,000 | 200,000,000 to 2,000,000,000 | 200,000,000 |
 
----
+## Practice
 
-## Smart Contract
+![The practice table](images/table.png)
 
-A single CosmWasm contract on Terra Classic manages all tables, hands, balances, and the leaderboard.
+A free table with play money against three bots. No wallet needed.
 
-**Contract address:**
-```
-terra1ulyyz5f2rkz94daysv6fnwzm6y9ugg48ncqtsjgyu6u0ge4sz6ks4sn99f
-```
+## How dealing works
 
-### Fee Structure
+1. Every player adds a key, so that no card opens without all of them.
+2. Each player shuffles in turn and proves that no card was added, removed or swapped.
+3. The contract checks every proof. Your two cards can only be read by you.
+
+## Costs
 
 | Item | Amount |
 |---|---|
-| Rake | 3% of each pot (300 bps) |
-| Seat fee | Varies by room (see table below) |
-| Buy-in minimum | Varies by room (see table below) |
+| Access fee | 1,000 LUNC for 30 days, due when you first sit down. Not refunded |
+| Rake | 2.5% of the pot, at most 3 big blinds, only in hands that see a flop |
+| Bond | Equal to the minimum buy-in, returned when you leave |
+| Transaction fees | Every move is a transaction, roughly 110 LUNC per hand |
+| Chain tax | Terra Classic takes 1.5% of every payout from the contract |
 
----
+## Time limits
 
-## Poker Rooms
+| Step | Time | If you miss it |
+|---|---|---|
+| Your turn | about 3 minutes | Check or fold. Twice in a row: sat out |
+| Shuffle or deal | about 3 minutes | Hand cancelled, you pay 10 big blinds from your bond |
+| Board card | about 5 minutes | Hand cancelled, you lose your bet and your bond |
+| Showdown | about 3 minutes | Your hand is given up |
 
-All amounts in LUNC. Values are converted from uluna (÷ 1,000,000).
+## Know the risks
 
-| Room | Small Blind | Big Blind | Min Buy-In | Seat Fee | Max Seats |
-|---|---|---|---|---|---|
-| Mini | 100 | 250 | 5,000 | 50 | 9 |
-| Micro | 1,000 | 2,000 | 40,000 | 400 | 9 |
-| Low | 10,000 | 20,000 | 400,000 | 4,000 | 9 |
-| Medium | 100,000 | 200,000 | 4,000,000 | 40,000 | 9 |
-| High | 1,000,000 | 2,000,000 | 40,000,000 | 400,000 | 9 |
-| Whale | 5,000,000 | 10,000,000 | 200,000,000 | 2,000,000 | 9 |
+- **Collusion** cannot be prevented. With three or more players, a partner can cancel a hand on
+  purpose: bets go back and you do not win the pot.
+- **Losing your browser data** during a hand means you cannot finish it and lose bet and bond.
+- **The administrator** can pause the game, change the rake of new tables and replace the contract
+  code. A replacement could move any money held by the contract.
 
----
+## Contracts (columbus-5)
 
-## Cryptography
-
-**Card Encryption**
-Each player generates an ephemeral P-256 keypair in the browser (stored in sessionStorage, regenerated each hand). The dealer performs ECDH with the player's public key to derive a shared secret, then encrypts hole cards with AES-GCM. Only the intended player can decrypt.
-
-**Provably Fair Deck**
-The dealer commits to a random seed before dealing. After the hand, the seed is revealed on-chain. Anyone can verify the shuffle by replaying `SHA-256(seed)` → deterministic Fisher-Yates shuffle.
-
-**Session Keys**
-A secp256k1 keypair is generated in the browser and authorized via a single Keplr signature. Subsequent in-hand actions are signed locally - no Keplr popup per action. Keys never leave the device.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
+| Contract | Address |
 |---|---|
-| Framework | React 19 + TypeScript 5.6 |
-| Build tool | Vite 6.0 |
-| State management | Zustand 4.5 |
-| Routing | React Router 6 |
-| Blockchain client | CosmJS 0.32 |
-| Wallet | Keplr browser extension |
-| HTTP client | Axios 1.7 |
-| Icons | Lucide React |
-| Smart contract | Rust / CosmWasm 1.5 |
-| Linting | ESLint |
+| Poker | `terra1jv6e2jdcrlwl89ga9487rzn88l8ep3qn8cq6jl2yzuu3daqvq0sscgjluc` |
+| Reward pot | `terra177zcsugyxrtjzttdg37439azj2f73nk9044my5flu36zrtjv78lsl28fru` |
 
----
+**The earlier version of GreenPoker is retired. Do not send money to any other address,** including
+contract addresses you may find in older versions of this page.
 
-## Network
+## Questions
 
-| Network | Chain ID | LCD | RPC |
-|---|---|---|---|
-| Mainnet | columbus-5 | terra-classic-lcd.publicnode.com | terra-classic-rpc.publicnode.com |
+**What if my connection drops?**
+Come back in the same browser within the time limit. Do not clear your browser data during a hand.
 
----
+**What is one-click play?**
+A temporary key in your browser signs your game moves. It cannot move your chips. It is funded with
+5,000 LUNC for fees (about 40 hands); **End one-click play** sends back what is left.
 
-## Donations & Support
+**Why does my reward get smaller?**
+It starts at 30 LUNC with a new access pass and drops by 1 LUNC each day. Near the end of a pass it can be
+less than the transaction fee of claiming it.
 
-Want to support GreenPoker? Donate LUNC to:
-```
-terra1l9q4guus5vjxl84d5qea068vcen32l04jmc55w
-```
+**Something is broken.**
+[Open an issue](https://github.com/greenfriendlylabs/green-poker/issues) and say what you did and what
+happened. **Never post your recovery phrase or private key, and give it to nobody who asks for it.**
 
----
+## Links
 
-## License
-
-This project is open-source under the **MIT License**.
-
-## Contributing
-
-Contributions are welcome. Fork the repo, create a branch, and open a pull request.
-
-## Contact & Community
-
-- [Twitter](https://twitter.com/GreenFrndLabs)
 - [Website](https://www.greenfriendlylabs.com/)
-
----
-
-Together, let's build a sustainable **LUNC** future! 🌿🚀
+- [Twitter](https://twitter.com/GreenFrndLabs)
